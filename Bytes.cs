@@ -87,6 +87,29 @@ namespace Aurora.Math
             return null;
         }
 
+        /// <summary>
+        /// Format a size with the largest unit that keeps the value above 1, e.g. "1.5 MiB"
+        /// </summary>
+        /// <param name="byteValue">size in bytes</param>
+        /// <param name="mathbase">decimal (kB, MB) or binary (KiB, MiB) units</param>
+        /// <param name="provider">culture of the number, current culture if omitted</param>
+        /// <returns>formatted size with its unit</returns>
+        public static String FormatSize(Int64 byteValue, MathBase mathbase = MathBase.Binary, IFormatProvider? provider = null)
+        {
+            double step = mathbase == MathBase.Binary ? 1024 : 1000;
+            double value = byteValue;
+            int factor = 0;
+            // 999.95 would be shown as 1,000.0
+            while (System.Math.Abs(value) >= step - 0.05 && factor < (int) UnitFactor.Yotta)
+            {
+                value /= step;
+                factor++;
+            }
+            if (factor == 0)
+                return (byteValue.ToString("N0", provider) + " B");
+            return (value.ToString("N1", provider) + " " + GetUnitShortName((UnitFactor) factor, mathbase));
+        }
+
         public class Unit
         {
             public MathBase Base;
