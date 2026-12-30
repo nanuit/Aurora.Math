@@ -67,14 +67,14 @@ namespace Aurora.Math
             {
                 byte[] variant = new byte[3];
                 lock (random)
-                    variant[0] = (byte)random.Next(0x41, 0x5A);  // A-Z
+                    variant[0] = (byte)random.Next(0x41, 0x5B);  // A-Z
                 lock (random)
-                    variant[1] = (byte)random.Next(0x30, 0x39);  // 0-9
+                    variant[1] = (byte)random.Next(0x30, 0x3A);  // 0-9
                 lock (random)
-                    variant[2] = (byte)random.Next(0x61, 0x7A);  // a-z
+                    variant[2] = (byte)random.Next(0x61, 0x7B);  // a-z
 
                 lock (random)
-                    byteBuffer[charCounter] = variant[random.Next(0, variant.Length - 1)];
+                    byteBuffer[charCounter] = variant[random.Next(0, variant.Length)];
 
             }
             return System.Text.Encoding.Default.GetString(byteBuffer);
@@ -92,12 +92,12 @@ namespace Aurora.Math
             {
                 byte[] variant = new byte[2];
                 lock (random)
-                    variant[0] = (byte)random.Next(0x41, 0x5A);  // A-Z
+                    variant[0] = (byte)random.Next(0x41, 0x5B);  // A-Z
                 lock (random)
-                    variant[1] = (byte)random.Next(0x61, 0x7A);  // a-z
+                    variant[1] = (byte)random.Next(0x61, 0x7B);  // a-z
 
                 lock (random)
-                    byteBuffer[charCounter] = variant[random.Next(0, variant.Length - 1)];
+                    byteBuffer[charCounter] = variant[random.Next(0, variant.Length)];
 
             }
             return System.Text.Encoding.Default.GetString(byteBuffer);

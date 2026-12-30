@@ -5,7 +5,7 @@
 		<AssemblyName>Aurora.Math</AssemblyName>
 		<RootNamespace>Aurora.Math</RootNamespace>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<VersionPrefix>1.0.6</VersionPrefix>
+		<VersionPrefix>1.0.7</VersionPrefix>
 		<PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<ImplicitUsings>disable</ImplicitUsings>
@@ -13,7 +13,8 @@
 		<Description>math helper classes</Description>
 		<Copyright>Nanuit(c) 2022</Copyright>
 		<PackageIcon>nuget.png</PackageIcon>
-    <PackageReleaseNotes>Bytes.FormatSize formats a size with the matching unit</PackageReleaseNotes>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Bytes.FormatSize formats a size with the matching unit, AlphaNumeric and Alphabet use all characters, documentation in the README</PackageReleaseNotes>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Nullable>enable</Nullable>
 		<LangVersion>8.0</LangVersion>
@@ -28,6 +29,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<None Include="README.md" Pack="true" PackagePath="\" />
 		<None Include="nuget.png">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
